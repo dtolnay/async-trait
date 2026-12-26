@@ -214,7 +214,7 @@
 //! }
 //! ```
 
-#![doc(html_root_url = "https://docs.rs/async-trait/0.1.93")]
+#![doc(html_root_url = "https://docs.rs/async-trait/0.1.94")]
 #![allow(
     clippy::default_trait_access,
     clippy::doc_markdown,
