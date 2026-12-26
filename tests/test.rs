@@ -1826,26 +1826,8 @@ pub mod issue288 {
     }
 }
 
-// https://github.com/dtolnay/async-trait/issues/300
-pub mod issue300 {
-    use async_trait::async_trait;
-
-    #[async_trait]
-    pub trait Trait {
-        async fn f(&mut self) -> ();
-    }
-
-    pub struct Thing;
-
-    #[async_trait]
-    impl Trait for Thing {
-        async fn f(&mut self) -> () {
-            let _ = &mut self;
-        }
-    }
-}
-
-pub mod issue305 {
+// https://github.com/dtolnay/async-trait/issues/294
+pub mod issue294 {
     use async_trait::async_trait;
 
     pub trait Bound<'a> {}
@@ -1868,5 +1850,24 @@ pub mod issue305 {
     impl Trait for Struct {
         async fn f(&self, _value: &impl Bound<'_>) {}
         async fn nested(&self, _value: &impl NestedBound<Option<Borrowed<'_>>>) {}
+    }
+}
+
+// https://github.com/dtolnay/async-trait/issues/300
+pub mod issue300 {
+    use async_trait::async_trait;
+
+    #[async_trait]
+    pub trait Trait {
+        async fn f(&mut self) -> ();
+    }
+
+    pub struct Thing;
+
+    #[async_trait]
+    impl Trait for Thing {
+        async fn f(&mut self) -> () {
+            let _ = &mut self;
+        }
     }
 }
