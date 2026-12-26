@@ -10,8 +10,6 @@ use syn::{
 pub struct CollectLifetimes {
     pub elided: Vec<Lifetime>,
     pub explicit: Vec<Lifetime>,
-    reference_depth: usize,
-    impl_trait_depth: usize,
     fn_depth: usize,
 }
 
@@ -20,8 +18,6 @@ impl CollectLifetimes {
         CollectLifetimes {
             elided: Vec::new(),
             explicit: Vec::new(),
-            reference_depth: 0,
-            impl_trait_depth: 0,
             fn_depth: 0,
         }
     }
@@ -68,27 +64,14 @@ impl VisitMut for CollectLifetimes {
 
     fn visit_type_reference_mut(&mut self, ty: &mut TypeReference) {
         self.visit_opt_lifetime(&ty.and_token, &mut ty.lifetime);
-        self.reference_depth += 1;
-        self.visit_type_mut(&mut ty.elem);
-        self.reference_depth -= 1;
+        visit_mut::visit_type_reference_mut(self, ty);
     }
 
     fn visit_generic_argument_mut(&mut self, gen: &mut GenericArgument) {
         if let GenericArgument::Lifetime(lifetime) = gen {
-            // A borrowed type's elided path lifetimes are independent of the
-            // reference lifetime. Keep placeholders elided, just like omitted
-            // path lifetimes; the borrow supplies their outlives requirement.
-            if lifetime.ident != "_" || self.reference_depth == 0 || self.impl_trait_depth > 0 {
-                self.visit_lifetime(lifetime);
-            }
+            self.visit_lifetime(lifetime);
         }
         visit_mut::visit_generic_argument_mut(self, gen);
-    }
-
-    fn visit_type_impl_trait_mut(&mut self, ty: &mut TypeImplTrait) {
-        self.impl_trait_depth += 1;
-        visit_mut::visit_type_impl_trait_mut(self, ty);
-        self.impl_trait_depth -= 1;
     }
 
     fn visit_type_fn_ptr_mut(&mut self, ty: &mut TypeFnPtr) {
