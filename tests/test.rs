@@ -123,7 +123,7 @@ struct ElidedInput;
 impl BorrowedInput for ElidedInput {
     async fn consume(&self, value: &Borrowed) {
         std::future::ready(()).await;
-        let _ = value.0;
+        let () = value.0;
     }
 }
 
@@ -133,7 +133,7 @@ struct ExplicitInput;
 impl BorrowedInput for ExplicitInput {
     async fn consume(&self, value: &Borrowed<'_>) {
         std::future::ready(()).await;
-        let _ = value.0;
+        let () = value.0;
     }
 }
 
@@ -165,7 +165,7 @@ impl BorrowedInputContexts for ExplicitInput {
 
     async fn nested(&self, value: &&Borrowed<'_>) {
         std::future::ready(()).await;
-        let _ = value.0;
+        let () = value.0;
     }
 
     async fn wrapped(&self, value: &Option<Borrowed<'_>>) {
@@ -185,7 +185,7 @@ impl BorrowedInputContexts for ExplicitInput {
 
     async fn owned(&self, value: Borrowed<'_>) {
         std::future::ready(()).await;
-        let _ = value.0;
+        let () = value.0;
     }
 }
 
