@@ -1783,3 +1783,20 @@ pub mod issue300 {
         }
     }
 }
+
+// https://github.com/dtolnay/async-trait/issues/311
+pub mod issue311 {
+    use async_trait::async_trait;
+
+    pub struct Request<'a>(pub &'a str);
+
+    #[async_trait]
+    pub trait FromRequest<'r> {
+        async fn from_request(req: &'r Request<'_>);
+    }
+
+    #[async_trait]
+    impl<'r> FromRequest<'r> for () {
+        async fn from_request<'a>(_: &'r Request<'a>) { }
+    }
+}
