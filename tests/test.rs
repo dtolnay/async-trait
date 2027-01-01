@@ -1484,19 +1484,6 @@ pub mod issue210 {
     }
 }
 
-pub mod pin_receiver {
-    use async_trait::async_trait;
-    use std::pin::Pin;
-    use std::sync::Arc;
-
-    #[async_trait]
-    pub trait Trait {
-        async fn by_ref(self: Pin<&Self>) {}
-        async fn by_mut(self: Pin<&mut Self>) {}
-        async fn by_arc(self: Pin<Arc<Self>>) {}
-    }
-}
-
 // https://github.com/dtolnay/async-trait/issues/226
 pub mod issue226 {
     use async_trait::async_trait;
@@ -1811,5 +1798,19 @@ pub mod issue311 {
     #[async_trait]
     impl<'r> FromRequest<'r> for () {
         async fn from_request<'a>(_: &'r Request<'a>) { }
+    }
+}
+
+// https://github.com/dtolnay/async-trait/issues/314
+pub mod issue314 {
+    use async_trait::async_trait;
+    use std::pin::Pin;
+    use std::sync::Arc;
+
+    #[async_trait]
+    pub trait Trait {
+        async fn by_ref(self: Pin<&Self>) {}
+        async fn by_mut(self: Pin<&mut Self>) {}
+        async fn by_arc(self: Pin<Arc<Self>>) {}
     }
 }
