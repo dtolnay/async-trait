@@ -1797,7 +1797,7 @@ pub mod issue311 {
 
     #[async_trait]
     impl<'r> FromRequest<'r> for () {
-        async fn from_request<'a>(_: &'r Request<'a>) { }
+        async fn from_request<'a>(_: &'r Request<'a>) {}
     }
 }
 
